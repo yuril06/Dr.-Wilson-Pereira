@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wilson Pereira - Nutricionista Cirúrgico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --steel: #1C2B3A;
+    --steel-mid: #2E4057;
+    --steel-light: #4A6278;
+    --accent: #7EAABF;
+    --accent-pale: #B8D4E0;
+    --cream: #F4F1EC;
+    --white: #FFFFFF;
+    --muted: #6B7A85;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--steel);
+    font-weight: 300;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--steel);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--accent-pale);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--steel);
+    border: none;
+    padding: 8px 20px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+    background: var(--steel);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 79px,
+      rgba(126,170,191,0.06) 79px,
+      rgba(126,170,191,0.06) 80px
+    );
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 56px 80px 64px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent-pale);
+  }
+  .hero-title-name {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(184,212,224,0.8);
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--steel);
+    border: none;
+    padding: 14px 32px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--accent-pale);
+    border: 1px solid rgba(126,170,191,0.4);
+    padding: 14px 32px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .hero-photo-area {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: 60px;
+  }
+  .photo-placeholder {
+    width: 360px;
+    height: 500px;
+    background: rgba(255,255,255,0.04);
+    border: 1px dashed rgba(126,170,191,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .photo-icon {
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid rgba(126,170,191,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(126,170,191,0.5);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--accent);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stat-item {
+    padding: 32px 40px;
+    border-right: 1px solid rgba(28,43,58,0.2);
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--steel);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(28,43,58,0.65);
+    font-weight: 400;
+  }
+
+  /* ABOUT */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 520px;
+  }
+  .about-img {
+    background: var(--steel-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+  }
+  .about-img-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: repeating-linear-gradient(
+      135deg,
+      rgba(126,170,191,0.04) 0px,
+      rgba(126,170,191,0.04) 1px,
+      transparent 1px,
+      transparent 20px
+    );
+  }
+  .about-content {
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 300;
+    color: var(--steel);
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .section-title strong {
+    font-weight: 600;
+    font-style: italic;
+    color: var(--steel-mid);
+  }
+  .about-text {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  .credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+  }
+  .credential-item {
+    font-size: 13px;
+    color: var(--steel-light);
+    line-height: 1.5;
+  }
+  .credential-item strong {
+    display: block;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-bottom: 2px;
+  }
+
+  /* SERVICES */
+  .services {
+    background: var(--steel);
+    padding: 96px 64px;
+  }
+  .services-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .services-header .section-eyebrow { color: var(--accent); }
+  .services-header .section-title { color: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(126,170,191,0.12);
+    padding: 48px 36px;
+    transition: background 0.3s;
+  }
+  .service-card:hover { background: rgba(126,170,191,0.08); }
+  .service-number {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 300;
+    color: rgba(126,170,191,0.2);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .service-desc {
+    font-size: 14px;
+    color: rgba(184,212,224,0.65);
+    line-height: 1.7;
+  }
+
+  /* PROCESS */
+  .process {
+    padding: 96px 64px;
+    background: var(--cream);
+  }
+  .process-header {
+    margin-bottom: 64px;
+    max-width: 480px;
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 14%;
+    right: 14%;
+    height: 1px;
+    background: var(--accent-pale);
+  }
+  .step {
+    text-align: center;
+    padding: 0 20px;
+  }
+  .step-num {
+    width: 56px;
+    height: 56px;
+    background: var(--steel);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .step-name {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-bottom: 8px;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    background: var(--steel-mid);
+    padding: 96px 64px;
+  }
+  .testimonials-header { text-align: center; margin-bottom: 64px; }
+  .testimonials-header .section-eyebrow { color: var(--accent); }
+  .testimonials-header .section-title { color: var(--white); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testimonial-placeholder {
+    background: rgba(255,255,255,0.02);
+    border: 1px dashed rgba(126,170,191,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(126,170,191,0.3);
+    text-align: center;
+    min-height: 180px;
+  }
+
+  /* CONTACT */
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+  }
+  .contact-info {
+    background: var(--steel);
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .contact-info .section-title { color: var(--white); margin-bottom: 48px; }
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(126,170,191,0.15);
+    border: 1px solid rgba(126,170,191,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .contact-icon svg { width: 16px; height: 16px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .contact-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .contact-value {
+    font-size: 15px;
+    color: var(--accent-pale);
+  }
+  .contact-form {
+    background: var(--cream);
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--steel-light);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid rgba(28,43,58,0.15);
+    padding: 12px 16px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--steel);
+    outline: none;
+    transition: border-color 0.2s;
+    border-radius: 0;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+  .form-submit {
+    background: var(--steel);
+    color: var(--white);
+    border: none;
+    padding: 16px 40px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--steel-mid); }
+
+  /* FOOTER */
+  footer {
+    background: #111B24;
+    padding: 40px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.06em;
+  }
+  .footer-crm {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(126,170,191,0.4);
+    text-transform: uppercase;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-photo-area { display: none; }
+    .hero-text { padding: 60px 24px; }
+    .stats-bar { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(28,43,58,0.2); }
+    .about { grid-template-columns: 1fr; }
+    .about-img { min-height: 240px; }
+    .about-content { padding: 48px 24px; }
+    .services { padding: 64px 24px; }
+    .services-grid { grid-template-columns: 1fr; gap: 16px; }
+    .process { padding: 64px 24px; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .process-steps::before { display: none; }
+    .testimonials { padding: 64px 24px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    .contact-info { padding: 48px 24px; }
+    .contact-form { padding: 48px 24px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dr. Wilson <span>Pereira</span></div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#atendimentos">Atendimentos</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="nav-cta">Agendar Consulta</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Nutrição Cirúrgica · Sorocaba, SP</p>
+    <h1 class="hero-title">Nutrição que <em>prepara,</em><br>suporta e <em>restaura</em></h1>
+    <p class="hero-title-name">Wilson Pereira</p>
+    <p class="hero-desc">Especialista em nutrição perioperatória para pacientes cirúrgicos. Suporte nutricional completo do pré ao pós-operatório com protocolo clínico de alta complexidade.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">Agendar Consulta</button>
+      <button class="btn-ghost">Saiba Mais</button>
+    </div>
+  </div>
+  <div class="hero-photo-area">
+    <div class="photo-placeholder">
+      <div class="photo-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(126,170,191,0.5)" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </div>
+      <p class="photo-label">Foto do Dr. Wilson</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-number">3</div>
+    <div class="stat-label">Fases do Perioperatório</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">GANEP</div>
+    <div class="stat-label">Especialização de Referência</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">+1k</div>
+    <div class="stat-label">Pacientes Atendidos</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="about-img">
+    <div class="about-img-placeholder">
+      <div class="photo-icon" style="border-color: rgba(126,170,191,0.25);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(126,170,191,0.35)" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </div>
+      <p style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(126,170,191,0.3);">Foto / Ambiente</p>
+    </div>
+  </div>
+  <div class="about-content fade-up">
+    <p class="section-eyebrow">Sobre o Especialista</p>
+    <h2 class="section-title">Nutrição clínica<br>com <strong>precisão cirúrgica</strong></h2>
+    <p class="about-text">Com formação de alto nível e atuação prática em hospital de grande porte, Wilson Pereira é referência em nutrição para pacientes cirúrgicos — oferecendo suporte nutricional especializado em todas as fases do perioperatório.</p>
+    <div class="credentials">
+      <div class="credential-item">
+        <strong>Pós-graduação</strong>
+        Nutrição Clínica Hospitalar — GANEP
+      </div>
+      <div class="credential-item">
+        <strong>Especialização</strong>
+        Nutrição Cirúrgica — GANEP
+      </div>
+      <div class="credential-item">
+        <strong>Atuação</strong>
+        Hospital de Grande Porte · Pacientes Cirúrgicos em Perioperatório
+      </div>
+      <div class="credential-item">
+        <strong>Localização</strong>
+        Sorocaba, SP
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="atendimentos">
+  <div class="services-header fade-up">
+    <p class="section-eyebrow">Atendimentos</p>
+    <h2 class="section-title">Suporte nutricional em<br>cada fase da cirurgia</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-number">01</div>
+      <h3 class="service-title">Pré-Operatório</h3>
+      <p class="service-desc">Avaliação do estado nutricional, identificação de riscos e protocolo de preparo para minimizar complicações cirúrgicas e fortalecer o organismo antes do procedimento.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-number">02</div>
+      <h3 class="service-title">Intra-Operatório</h3>
+      <p class="service-desc">Suporte nutricional especializado durante o período cirúrgico, com estratégias de suporte metabólico adequadas à complexidade do procedimento.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-number">03</div>
+      <h3 class="service-title">Pós-Operatório</h3>
+      <p class="service-desc">Acompanhamento da recuperação, reintrodução alimentar progressiva, prevenção de deficiências e suporte para cicatrização e retorno à funcionalidade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-header fade-up">
+    <p class="section-eyebrow">Como Funciona</p>
+    <h2 class="section-title">Protocolo de <strong>atendimento</strong></h2>
+  </div>
+  <div class="process-steps">
+    <div class="step fade-up">
+      <div class="step-num">1</div>
+      <p class="step-name">Avaliação</p>
+      <p class="step-desc">Análise completa do histórico clínico e estado nutricional</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">2</div>
+      <p class="step-name">Diagnóstico</p>
+      <p class="step-desc">Identificação de riscos e necessidades específicas</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">3</div>
+      <p class="step-name">Plano</p>
+      <p class="step-desc">Protocolo nutricional personalizado para cada fase</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">4</div>
+      <p class="step-name">Acompanhamento</p>
+      <p class="step-desc">Monitoramento contínuo e ajustes conforme evolução</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="depoimentos">
+  <div class="testimonials-header fade-up">
+    <p class="section-eyebrow">Depoimentos</p>
+    <h2 class="section-title">O que dizem<br>os pacientes</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-placeholder fade-up">
+      <p>Depoimento de paciente<br>será adicionado aqui</p>
+    </div>
+    <div class="testimonial-placeholder fade-up">
+      <p>Depoimento de paciente<br>será adicionado aqui</p>
+    </div>
+    <div class="testimonial-placeholder fade-up">
+      <p>Depoimento de paciente<br>será adicionado aqui</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contato">
+  <div class="contact-info">
+    <p class="section-eyebrow">Contato</p>
+    <h2 class="section-title">Agende sua<br>consulta</h2>
+    <div class="contact-detail">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div>
+        <p class="contact-label">WhatsApp</p>
+        <p class="contact-value">(15) 99720-2125</p>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div>
+        <p class="contact-label">Localização</p>
+        <p class="contact-value">Sorocaba, SP</p>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div>
+        <p class="contact-label">Atendimento</p>
+        <p class="contact-value">Seg a Sex · Horários a combinar</p>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <p class="section-eyebrow" style="margin-bottom: 32px;">Formulário de Contato</p>
+    <div class="form-group">
+      <label>Nome completo</label>
+      <input type="text" placeholder="Seu nome">
+    </div>
+    <div class="form-group">
+      <label>Telefone / WhatsApp</label>
+      <input type="text" placeholder="(00) 00000-0000">
+    </div>
+    <div class="form-group">
+      <label>Fase do atendimento</label>
+      <select>
+        <option>Pré-operatório</option>
+        <option>Intra-operatório</option>
+        <option>Pós-operatório</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mensagem</label>
+      <textarea placeholder="Conte brevemente sobre sua necessidade..."></textarea>
+    </div>
+    <button class="form-submit" onclick="enviarWhatsApp()">Enviar pelo WhatsApp</button>
+  </div>
+</section>
+
+<script>
+  function enviarWhatsApp() {
+    const nome = document.querySelector('input[placeholder="Seu nome"]').value.trim();
+    const telefone = document.querySelector('input[placeholder="(00) 00000-0000"]').value.trim();
+    const fase = document.querySelector('.contact-form select').value;
+    const mensagem = document.querySelector('.contact-form textarea').value.trim();
+
+    if (!nome) { alert('Por favor, informe seu nome.'); return; }
+
+    let texto = `Olá, Dr. Wilson! Me chamo *${nome}*`;
+    if (telefone) texto += `, meu telefone é ${telefone}`;
+    texto += `.\n\nEstou buscando atendimento para a fase de *${fase}*.`;
+    if (mensagem) texto += `\n\n${mensagem}`;
+
+    const numero = '5515997202125';
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+    window.open(url, '_blank');
+  }
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Wilson <span>Pereira</span></div>
+  <p class="footer-text">© 2025 · Nutricionista Cirúrgico · Sorocaba, SP</p>
+  <p class="footer-crm">CRN · A definir</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
